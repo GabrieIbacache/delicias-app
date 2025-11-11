@@ -1,0 +1,88 @@
+:host {
+  --brand-green: #3b7a3d;
+  --accent: #d6b91f; /* amarillo del header */
+  display: block;
+}
+
+/* fondo gradiente (como en mockup) */
+.page-bg {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #47b24c 0%, #f1c232 100%);
+  padding-bottom: 24px;
+}
+
+/* titulo intro */
+.title {
+  color: #fff;
+  text-align: center;
+  margin: 18px 0;
+  font-weight: 700;
+}
+
+/* categoria header (no confundir con ion-header) */
+.category-title {
+  background: var(--accent);
+  color: #fff;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+/* tarjeta categoría grande */
+.category-card {
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 12px 0;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+  transition: transform .14s ease, box-shadow .14s ease;
+  background: #fff;
+}
+
+.category-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+
+/* encabezado de card */
+.category-card ion-card-header {
+  padding: 12px 14px;
+}
+
+.category-card ion-card-title {
+  font-size: 1.15rem;
+  color: var(--brand-green);
+  margin: 0;
+  font-weight: 800;
+}
+
+.category-card ion-card-subtitle {
+  font-size: .9rem;
+  color: #666;
+  margin-top: 6px;
+}
+
+/* efecto hover / active */
+.category-card:active,
+.category-card:focus,
+.category-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 36px rgba(0,0,0,0.12);
+}
+
+/* botones del header (derecha) */
+ion-toolbar ion-buttons ion-button[fill="clear"] {
+  --color: #ffffff;
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+
+/* mobile tweaks */
+@media (min-width: 700px) {
+  .page-bg {
+    padding-left: 18%;
+    padding-right: 18%;
+  }
+}

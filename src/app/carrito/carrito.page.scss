@@ -1,0 +1,47 @@
+:host {
+  display: block;
+  --brand-green: #3b7a3d;
+}
+
+.page-bg {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #47b24c 0%, #f1c232 100%);
+}
+
+.empty-box {
+  margin-top: 30px;
+  color: #fff;
+}
+
+.thumb img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+ion-item ion-label h3 {
+  margin: 0 0 4px;
+  color: #222;
+  font-weight: 700;
+}
+
+ion-item ion-label p {
+  margin: 0;
+  color: #555;
+}
+
+.total-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 0;
+  border-top:1px solid rgba(0,0,0,0.06);
+  margin-top:8px;
+  font-weight:800;
+  color:#222;
+}
+
+.total-amount { color: var(--brand-green); }
+
+.actions { margin-top:10px; }

@@ -1,0 +1,33 @@
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-title>Delicias</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" routerLink="/carrito">Carrito</ion-button>
+      <ion-button fill="clear" routerLink="/estado">Estado</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="page-bg ion-padding">
+
+  <h2 class="title">¿Qué deseas pedir hoy?</h2>
+
+  <!-- Tarjeta Almuerzos -->
+  <ion-card routerLink="/almuerzos" class="category-card">
+    <img src="assets/img/charquican.png" />
+    <ion-card-header>
+      <ion-card-title>Almuerzos</ion-card-title>
+      <ion-card-subtitle>Platos caseros todos los días</ion-card-subtitle>
+    </ion-card-header>
+  </ion-card>
+
+  <!-- Tarjeta Postres y Bebidas -->
+  <ion-card routerLink="/postres-bebidas" class="category-card">
+    <img src="assets/img/bebida.png" />
+    <ion-card-header>
+      <ion-card-title>Postres y Bebidas</ion-card-title>
+      <ion-card-subtitle>Para acompañar tu almuerzo</ion-card-subtitle>
+    </ion-card-header>
+  </ion-card>
+
+</ion-content>

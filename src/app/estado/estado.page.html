@@ -1,0 +1,44 @@
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-button (click)="volverMenu()">← Menú</ion-button>
+    </ion-buttons>
+    <ion-title>Estado del pedido</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="page-bg ion-padding">
+  <div class="cardx">
+    <div class="row" style="display:flex;gap:8px;align-items:center;">
+      <ion-input placeholder="ID de pedido (se autocompleta si pagaste recién)" [(ngModel)]="pedidoId"></ion-input>
+      <ion-button color="primary" (click)="consultar()">Consultar</ion-button>
+    </div>
+  </div>
+
+  <div *ngIf="!estado" class="ion-text-center" style="margin-top:18px;color:#666;">
+    <p>Ingresa un ID o consulta un pedido reciente.</p>
+  </div>
+
+  <div *ngIf="estado" class="cardx">
+    <h3>Pedido #{{ pedidoId }}</h3>
+    <p><strong>Estado:</strong>
+      <ion-badge [color]="badgeFor(estado)">{{ labelFor(estado) }}</ion-badge>
+    </p>
+    <p><strong>Total:</strong> {{ total | number:'1.0-0' }} CLP</p>
+
+    <ion-list *ngIf="items?.length">
+      <ion-item *ngFor="let it of items">
+        <ion-label>
+          <h3>{{ it.producto_nombre }}</h3>
+          <p class="muted">x{{ it.cantidad }} · {{ it.precio_unitario | number:'1.0-0' }} CLP</p>
+        </ion-label>
+        <div class="item-subtotal">{{ (it.precio_unitario * it.cantidad) | number:'1.0-0' }} CLP</div>
+      </ion-item>
+    </ion-list>
+
+    <div *ngIf="imgSrc" class="img-wrap">
+      <img [src]="imgSrc" alt="estado" />
+    </div>
+    <div class="muted small">Se actualiza automáticamente cada 6s.</div>
+  </div>
+</ion-content>

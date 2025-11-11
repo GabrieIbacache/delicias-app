@@ -1,0 +1,51 @@
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-button routerLink="/menu">⬅ Volver</ion-button>
+    </ion-buttons>
+    <ion-title>Carrito</ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="light" (click)="clearCartConfirmed()">Vaciar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="page-bg ion-padding">
+  <div *ngIf="items.length === 0" class="empty-box ion-text-center">
+    <p>No hay productos en el carrito.</p>
+    <ion-button routerLink="/menu" color="primary">Ir al Menú</ion-button>
+  </div>
+
+  <div *ngIf="items.length > 0">
+    <ion-list>
+      <ion-item *ngFor="let it of items">
+        <ion-thumbnail slot="start" class="thumb">
+          <img [src]="it.imagen" [alt]="it.nombre" />
+        </ion-thumbnail>
+
+        <ion-label>
+          <h3>{{ it.nombre }}</h3>
+          <p>{{ it.precio | number:'1.0-0' }} CLP · x{{ it.cantidad }}</p>
+        </ion-label>
+
+        <ion-buttons slot="end">
+          <ion-button size="small" fill="clear" (click)="removeOne(it)">
+            -1
+          </ion-button>
+          <ion-button size="small" color="danger" fill="clear" (click)="removeAll(it)">
+            Eliminar
+          </ion-button>
+        </ion-buttons>
+      </ion-item>
+    </ion-list>
+
+    <div class="total-row">
+      <div>Total</div>
+      <div class="total-amount">{{ getTotal() | number:'1.0-0' }} CLP</div>
+    </div>
+
+    <div class="actions">
+      <ion-button expand="block" color="primary" (click)="proceedToPago()">Proceder al pago</ion-button>
+    </div>
+  </div>
+</ion-content>

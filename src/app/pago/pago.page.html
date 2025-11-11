@@ -1,0 +1,71 @@
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-button (click)="volverAlCarrito()">← Volver al carrito</ion-button>
+    </ion-buttons>
+    <ion-title>Pago</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="page-bg ion-padding">
+
+  <div class="hdr">
+    <div class="small">Paso final</div>
+    <h2>Pago</h2>
+  </div>
+
+  <div class="cardx">
+    <div class="summary">
+      <h3>Resumen del pedido</h3>
+      <div *ngIf="items.length === 0" class="empty">Tu carrito está vacío. <a routerLink="/menu">Volver al menú</a></div>
+
+      <ion-list *ngIf="items.length > 0">
+        <ion-item *ngFor="let it of items">
+          <ion-thumbnail slot="start" class="thumb">
+            <img [src]="it.imagen" [alt]="it.nombre" />
+          </ion-thumbnail>
+          <ion-label>
+            <h3>{{ it.nombre }}</h3>
+            <p class="muted">x{{ it.cantidad }} · {{ it.precio | number:'1.0-0' }} CLP c/u</p>
+          </ion-label>
+          <div class="item-subtotal">{{ (it.precio * (it.cantidad||1)) | number:'1.0-0' }} CLP</div>
+        </ion-item>
+      </ion-list>
+
+      <div class="total-row">
+        <div>Total</div>
+        <div class="total-amount">{{ total | number:'1.0-0' }} CLP</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cardx mt-12">
+    <div class="payform">
+      <h3>Datos de tarjeta (demo)</h3>
+
+      <ion-item>
+        <ion-label position="stacked">Número de tarjeta</ion-label>
+        <ion-input [value]="cardNumber" (ionInput)="formatCardNumberInput($event)" maxlength="19" inputmode="numeric" placeholder="1234 5678 9012 3456"></ion-input>
+      </ion-item>
+
+      <div class="row-two">
+        <ion-item>
+          <ion-label position="stacked">Vencimiento</ion-label>
+          <ion-input [value]="cardExp" (ionInput)="formatExpInput($event)" maxlength="5" placeholder="MM/AA"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">CVV</ion-label>
+          <ion-input [(ngModel)]="cardCvv" maxlength="4" inputmode="numeric" placeholder="123"></ion-input>
+        </ion-item>
+      </div>
+
+      <div class="note small">Demo: cualquier número sirve, validación ligera.</div>
+
+      <ion-button expand="block" color="primary" (click)="processPayment()" [disabled]="!validCardData() || processing">
+        {{ processing ? 'Procesando...' : 'Confirmar y pagar' }}
+      </ion-button>
+    </div>
+  </div>
+
+</ion-content>

@@ -1,0 +1,55 @@
+:host {
+  display: block;
+  --brand-green: #3b7a3d;
+  --accent: #d6b91f;
+}
+
+.page-bg {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #47b24c 0%, #f1c232 100%);
+  padding-bottom: 28px;
+}
+
+/* header card */
+.hdr {
+  background: linear-gradient(90deg,#2e7d32,#fbc02d);
+  color: #fff;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+/* card style for sections */
+.cardx {
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px;
+  margin-bottom: 14px;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+}
+
+/* summary */
+.summary h3, .payform h3 { margin: 6px 0 10px; color: var(--brand-green); font-weight:800; }
+.empty { color: #666; padding: 8px 0; }
+
+/* thumbnail */
+.thumb img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; }
+
+/* item subtotal */
+.item-subtotal { margin-left: 10px; font-weight:700; color: #222; }
+
+/* total row */
+.total-row { display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid rgba(0,0,0,0.06); font-weight:800; }
+.total-amount { color: var(--brand-green); }
+
+/* form */
+.row-two { display:flex; gap:8px; margin-top:8px; }
+.row-two ion-item { flex:1; }
+
+.note { color:#666; margin:8px 0 12px; }
+
+/* small responsive tweak */
+@media (min-width:700px) {
+  .page-bg { padding-left:20%; padding-right:20%; }
+  .cardx { padding: 18px; }
+}

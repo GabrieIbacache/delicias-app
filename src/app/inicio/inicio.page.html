@@ -1,0 +1,89 @@
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-title>Delicias</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" fullscreen>
+  <div class="center-box">
+    <div class="logo-circle">
+      <span class="emoji">🍲</span>
+    </div>
+    <h2 class="brand">Delicias</h2>
+    <p class="muted">Tu comida casera favorita a domicilio</p>
+
+    <ion-segment [(ngModel)]="mode" class="segment">
+      <ion-segment-button value="login">
+        <ion-label>Iniciar Sesión</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="register">
+        <ion-label>Registrarse</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+    <!-- LOGIN -->
+    <form *ngIf="mode === 'login'" (ngSubmit)="onLogin()" #loginForm="ngForm" class="form">
+      <ion-item>
+        <ion-label position="stacked">Email</ion-label>
+        <ion-input type="email" name="email" required [(ngModel)]="email" placeholder="tu@email.com"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Contraseña</ion-label>
+        <ion-input type="password" name="password" required [(ngModel)]="password" placeholder="••••••••"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" type="submit" [disabled]="!loginForm.form.valid">Iniciar Sesión</ion-button>
+    </form>
+
+    <!-- REGISTER -->
+    <form *ngIf="mode === 'register'" (ngSubmit)="onRegister()" #regForm="ngForm" class="form">
+      <ion-item>
+        <ion-label position="stacked">Nombre</ion-label>
+        <ion-input type="text" name="nombre" required [(ngModel)]="nombre" placeholder="Tu nombre"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Email</ion-label>
+        <ion-input type="email" name="emailR" required [(ngModel)]="emailR" placeholder="tu@email.com"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Dirección</ion-label>
+        <ion-input type="text" name="direccion" required [(ngModel)]="direccion" placeholder="Calle 123, Ciudad"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Contraseña</ion-label>
+        <ion-input type="password" name="passwordR" required [(ngModel)]="passwordR" placeholder="Crea una contraseña"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" type="submit" [disabled]="!regForm.form.valid">Crear cuenta</ion-button>
+    </form>
+
+    <!-- Mensajes simples -->
+    <div *ngIf="message" class="message">
+      {{ message }}
+    </div>
+
+    <div class="links">
+      <a (click)="onForgot()" class="tiny-link">¿Olvidaste tu contraseña?</a>
+      <a href="/admin/" class="admin-link">Acceso Admin</a>
+    </div>
+  </div>
+</ion-content>
+
+<!-- Styles local -->
+<style>
+  .center-box { max-width:420px; margin: 4vh auto; text-align:center; }
+  .logo-circle { width:64px; height:64px; border-radius:50%; background:#e9f7ea; display:inline-grid; place-items:center; margin:0 auto 8px; }
+  .emoji { font-size:28px; }
+  .brand { color:#3b7a3d; font-weight:800; margin:4px 0; }
+  .muted { color:var(--ion-color-medium); margin-bottom:12px; }
+  .segment { margin: 12px 0 18px; --background: #f1f1f4; border-radius:999px; }
+  .form { margin-bottom:12px; }
+  .links { display:flex; justify-content:space-between; align-items:center; margin-top:10px; }
+  .tiny-link { color: var(--ion-color-medium); font-size:0.9rem; cursor:pointer; }
+  .admin-link { font-size:0.85rem; border:1px solid #b28c00; color:#b28c00; background:#fff; border-radius:10px; padding:.35rem .6rem; text-decoration:none; }
+  .message { margin-top:10px; color:var(--ion-color-danger); }
+</style>

@@ -1,0 +1,35 @@
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-button (click)="volver()">⬅ Volver</ion-button>
+    </ion-buttons>
+    <ion-title>Postres y Bebidas</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/carrito">🛒 Carrito</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="page-bg ion-padding">
+
+  <h2 class="title">Dulces & refrescos</h2>
+
+  <ion-card *ngFor="let p of productos" class="product-card">
+
+    <img [src]="p.imagen" />
+
+    <ion-card-header>
+      <ion-card-title>{{ p.nombre }}</ion-card-title>
+      <ion-card-subtitle>${{ p.precio }}</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p>{{ p.descripcion }}</p>
+      <ion-button expand="block" color="warning" (click)="agregarAlCarrito(p)">
+        Agregar al carrito
+      </ion-button>
+    </ion-card-content>
+
+  </ion-card>
+
+</ion-content>
